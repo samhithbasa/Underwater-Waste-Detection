@@ -14,6 +14,9 @@ CORS(app)
 UPLOAD_FOLDER = 'uploads'
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
+# Detections scoring below this are dropped as noise. Override with CONFIDENCE.
+CONFIDENCE = float(os.environ.get('CONFIDENCE', 0.25))
+
 # Load YOLO models
 MODELS = {
     'yolov9':  'best_y9.pt' if os.path.exists('best_y9.pt') else 'results/best_y9.pt',
@@ -59,12 +62,10 @@ def predict():
     file.save(filepath)
 
     try:
-        # Run inference - reset to 0.20 for a good balance of precision/recall
-        # The new SeaClear model is much more accurate and handles noise better
-        # Lowering to 0.05 for debugging to see everything the model finds in the logs
-        results = model.predict(source=filepath, conf=0.05, imgsz=320, save=False)
+        # Run inference
+        results = model.predict(source=filepath, conf=CONFIDENCE, imgsz=320, save=False)
 
-        print(f"DEBUG: Found {len(results[0].boxes)} raw detections at 0.05 conf")
+        print(f"DEBUG: Found {len(results[0].boxes)} detections at {CONFIDENCE} conf")
         for box in results[0].boxes:
             print(f"DEBUG: Class {int(box.cls)} ({model.names[int(box.cls)]}) - Conf: {float(box.conf):.3f}")
 
@@ -90,10 +91,6 @@ def predict():
         }
 
         for box in r.boxes:
-            # Setting to 0.05 so the user can see all detected barrels in the demo
-            if float(box.conf) < 0.05:
-                continue
-
             # Get pixel coordinates and ensure they are within image bounds
             raw_x1, raw_y1, raw_x2, raw_y2 = [float(x) for x in box.xyxy[0]]
             
