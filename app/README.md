@@ -18,7 +18,7 @@ You can download the compiled Android application (APK) directly from the reposi
 
 - **Multi-Model Support**: Compare detections from **YOLOv9**, **YOLOv10**, and **YOLOv11**.
 - **Real-time Processing**: Fast inference via a Flask backend.
-- **Interactive UI**: Clean, glassmorphic interface built with React and Vite.
+- **Interactive UI**: Light glass interface in pearl, silver and gold, built with React and Vite. Results from all three models can be compared on the same photo.
 - **Mobile Ready**: Packaged as an Android app using Capacitor.
 - **Detailed Analytics**: Returns bounding boxes, confidence scores, and dimensions for detected objects.
 

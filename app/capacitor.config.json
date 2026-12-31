@@ -1,5 +1,11 @@
 {
   "appId": "com.underwater.waste",
   "appName": "Underwater Waste Detection",
-  "webDir": "dist"
+  "webDir": "dist",
+  "backgroundColor": "#F4F2F8",
+  "plugins": {
+    "SystemBars": {
+      "style": "LIGHT"
+    }
+  }
 }
